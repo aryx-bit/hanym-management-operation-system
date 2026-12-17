@@ -59,6 +59,8 @@ async function incrementLoginBucket(
   now: Date,
 ): Promise<number> {
   const cutoff = new Date(now.getTime() - RATE_WINDOW_MS);
+  const cutoffIso = cutoff.toISOString();
+  const nowIso = now.toISOString();
   const [row] = await tx
     .insert(authLoginRateLimits)
     .values({
@@ -72,13 +74,13 @@ async function incrementLoginBucket(
       set: {
         attemptCount: sql`
           CASE
-            WHEN ${authLoginRateLimits.windowStartedAt} <= ${cutoff} THEN 1
+            WHEN ${authLoginRateLimits.windowStartedAt} <= ${cutoffIso}::timestamptz THEN 1
             ELSE LEAST(${authLoginRateLimits.attemptCount} + 1, ${limit + 1})
           END
         `,
         windowStartedAt: sql`
           CASE
-            WHEN ${authLoginRateLimits.windowStartedAt} <= ${cutoff} THEN ${now}
+            WHEN ${authLoginRateLimits.windowStartedAt} <= ${cutoffIso}::timestamptz THEN ${nowIso}::timestamptz
             ELSE ${authLoginRateLimits.windowStartedAt}
           END
         `,
