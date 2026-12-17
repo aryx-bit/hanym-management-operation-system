@@ -1,0 +1,46 @@
+{
+  "name": "hanyym-mos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @hanyym/web dev",
+    "dev:worker": "pnpm --filter @hanyym/worker dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --filter @hanyym/web start",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "lint:no-ai": "node scripts/lint-no-ai.mjs",
+    "test": "vitest run --project unit",
+    "test:benchmark": "vitest run tests/unit/benchmark.test.ts",
+    "test:preclosing": "vitest run tests/integration/preclosing.test.ts",
+    "test:rls": "vitest run tests/integration/rls.test.ts",
+    "test:all": "vitest run",
+    "db:generate": "pnpm --filter @hanyym/db db:generate",
+    "db:migrate": "pnpm --filter @hanyym/db db:migrate",
+    "db:bootstrap": "pnpm --filter @hanyym/db db:bootstrap",
+    "db:seed:demo": "pnpm --filter @hanyym/db db:seed:demo",
+    "vault:check": "node scripts/progress-log.mjs check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.13.9",
+    "eslint": "^9.21.0",
+    "playwright": "^1.65.2",
+    "pnpm": "^10.6.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^4.1.12"
+  },
+  "pnpm": {
+    "overrides": {
+      "esbuild@<0.25.0": "0.25.12",
+      "postcss@<8.5.23": "8.5.35"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm v12 supply-chain policy: lockfile was resolved with packages fresher than
+# the default minimumReleaseAge window, so disable the age gate for this repo.
+minimumReleaseAge: 0
+
+# Native packages whose install scripts must run.
+allowBuilds:
+  esbuild: true
+  sharp: true

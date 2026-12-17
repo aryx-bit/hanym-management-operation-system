@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime & coverage
+.pgdata/
+.local-s3/
+coverage/
+.turbo/
+.vercel/
+logs/
+*.log
+
+# Accidental root Obsidian workspace (real vault is HANYYM-Vault/.obsidian)
+/.obsidian/
+
+# Playwright & temporary audit outputs
+.audit-screenshots/
+.qa-screenshots/
+playwright-report/
+test-results/
+
+# Local Obsidian UI layout & agent lockfile
+Hanym-Vault/.obsidian/workspace.json
+Hanym-Vault/06-AGENT-MEMORY/.lock.json
+
+# Internal business docs, operational vault & agent configs
+Hanym-Vault/
+manual/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.opencode/
+.cursor/
+.hanyym/
+.github/copilot-instructions.md
