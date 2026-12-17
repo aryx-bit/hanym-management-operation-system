@@ -65,6 +65,9 @@ const nextConfig = {
     'pdfkit',
     'yoga-layout',
   ],
+  outputFileTracingIncludes: {
+    '/**': ['../../packages/db/migrations/*.sql'],
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

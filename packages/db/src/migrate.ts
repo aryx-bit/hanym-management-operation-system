@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,15 @@ import {
 } from './rls.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const MIGRATIONS_DIR = path.resolve(HERE, '../migrations');
+
+function resolveMigrationsDir(): string {
+  const candidates = [
+    path.resolve(HERE, '../migrations'),
+    path.resolve(process.cwd(), 'packages/db/migrations'),
+    path.resolve(process.cwd(), '../../packages/db/migrations'),
+  ];
+  return candidates.find((dir) => existsSync(dir)) ?? candidates[0]!;
+}
 const MIGRATIONS = [
   { version: '0001', up: '0001_up.sql', down: '0001_down.sql' },
   {
@@ -45,10 +54,12 @@ export async function runMigrations(
       extractRows<{ version: string }>(appliedResult).map((row) => row.version),
     );
 
+    const migrationsDir = resolveMigrationsDir();
+
     if (direction === 'down') {
       for (const migration of [...MIGRATIONS].reverse()) {
         if (!applied.has(migration.version)) continue;
-        const downSql = await readFile(path.join(MIGRATIONS_DIR, migration.down), 'utf8');
+        const downSql = await readFile(path.join(migrationsDir, migration.down), 'utf8');
         await handle.rawExec(
           `BEGIN;\n${downSql}\nDELETE FROM _hanyym_migrations WHERE version = '${migration.version}';\nCOMMIT;`,
         );
@@ -58,7 +69,7 @@ export async function runMigrations(
 
     for (const migration of MIGRATIONS) {
       if (applied.has(migration.version)) continue;
-      const upSql = await readFile(path.join(MIGRATIONS_DIR, migration.up), 'utf8');
+      const upSql = await readFile(path.join(migrationsDir, migration.up), 'utf8');
       await handle.rawExec(`
         BEGIN;
         ${upSql}

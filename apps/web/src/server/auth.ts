@@ -411,7 +411,6 @@ export async function clearAuthCookies(): Promise<void> {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
-  await ensureInitializedDb();
   const jar = await cookies();
   const access = jar.get(ACCESS_COOKIE)?.value;
   if (access) {
@@ -436,5 +435,6 @@ export async function requireSessionUser(): Promise<SessionUser> {
   if (!user) {
     throw new UnauthorizedError();
   }
+  await ensureInitializedDb();
   return user;
 }
