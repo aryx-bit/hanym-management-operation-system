@@ -123,7 +123,12 @@ export async function createDbConnection(connectionUrl?: string): Promise<DbConn
     db,
     isPglite: false,
     rawExec: async (rawSql: string) => {
-      await client.unsafe(rawSql);
+      const reserved = await client.reserve();
+      try {
+        await reserved.unsafe(rawSql);
+      } finally {
+        reserved.release();
+      }
     },
     close: async () => {
       await client.end();
